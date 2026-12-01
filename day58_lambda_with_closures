@@ -1,0 +1,32 @@
+# ==========================================
+# Day 58 — Lambda, Closures & Decorators
+# ==========================================
+
+
+# ------------------------------------------
+#  LAMBDA WITH CLOSURE
+# ------------------------------------------
+# Lambda accesses the current value of discount
+# from its enclosing scope when it is called.
+
+def create_discount_system(discount):
+
+    def update_discount(new_discount):
+        nonlocal discount
+        discount = new_discount
+
+    calculate_price = lambda price: price - (
+        price * discount / 100
+    )
+
+    return calculate_price, update_discount
+
+calculate_A, update_A = create_discount_system(10)
+calculate_B, update_B = create_discount_system(20)
+
+print("\nLambda with Closure:")
+
+update_A(15)
+
+print(calculate_A(1000))  # 850
+print(calculate_B(1000))  # 800
